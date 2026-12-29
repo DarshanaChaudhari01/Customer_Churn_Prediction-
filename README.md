@@ -64,7 +64,7 @@ Two classification algorithms were implemented and evaluated.
 | F1 Score | 60.69% | 59.78% |
 | ROC-AUC | 83.51% | 81.46% |
 
-**Final Model:** Logistic Regression
+**Final Model: Logistic Regression**
 
 It was selected because it achieved a higher recall of 79.68%, helping identify more customers who actually churned.
 
@@ -72,9 +72,23 @@ It was selected because it achieved a higher recall of 79.68%, helping identify 
 
 The interactive Power BI report contains three pages:
 
-1. **Churn Overview** – Customer KPIs and churn distribution.
-2. **Churn Analysis** – Churn patterns based on contract, internet service, payment method, and tenure.
-3. **Retention Insights** – Retention KPIs and customer behavior insights.
+1. **Page One** – Customer churn overview and analysis.
+2. **Page Two** – Customer segmentation and churn analysis.
+3. **Retention Insight** – Customer retention KPIs and behavioral insights.
+
+### Dashboard Screenshots
+
+#### 1. Page One
+
+![Page One](./page_one.png)
+
+#### 2. Page Two
+
+![Page Two](./page_two.png)
+
+#### 3. Retention Insight
+
+![Retention Insight](./retention_insight.png)
 
 ## ChurnIQ – Streamlit Application
 
@@ -118,10 +132,6 @@ pip install -r requirements.txt
 ```bash
 streamlit run app/app.py
 ```
-
-## Project Screenshots
-
-Screenshots of the ChurnIQ application and Power BI dashboard will be added here.
 
 ## Author
 
