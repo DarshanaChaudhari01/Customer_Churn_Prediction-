@@ -1,5 +1,11 @@
 # Customer Churn Prediction & Retention Analytics System
 
+## 🚀 Live Application
+
+[Open ChurnIQ – Customer Churn Prediction System](https://customer-churn-predicton-system.streamlit.app/)
+
+---
+
 An end-to-end Machine Learning project that analyzes customer behavior, predicts customer churn, and provides insights to improve customer retention.
 
 ## Project Overview
