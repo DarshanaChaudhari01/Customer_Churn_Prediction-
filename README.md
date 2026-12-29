@@ -1,3 +1,4 @@
+
 # Customer Churn Prediction & Retention Analytics System
 
 An end-to-end Machine Learning project that analyzes customer behavior, predicts customer churn, and provides insights to improve customer retention.
@@ -76,19 +77,21 @@ The interactive Power BI report contains three pages:
 2. **Page Two** – Customer segmentation and churn analysis.
 3. **Retention Insight** – Customer retention KPIs and behavioral insights.
 
+**Power BI Dashboard File:** [View / Download Customer_Churn_Dashboard.pbix](./powerbi/Customer_Churn_Dashboard.pbix)
+
 ### Dashboard Screenshots
 
 #### 1. Page One
 
-![Page One](./page_one.png)
+![Page One](./powerbi/Dashboard%20Images/page_one.png)
 
 #### 2. Page Two
 
-![Page Two](./page_two.png)
+![Page Two](./powerbi/Dashboard%20Images/page_two.png)
 
 #### 3. Retention Insight
 
-![Retention Insight](./retention_insight.png)
+![Retention Insight](./powerbi/Dashboard%20Images/retention_insight.png)
 
 ## ChurnIQ – Streamlit Application
 
