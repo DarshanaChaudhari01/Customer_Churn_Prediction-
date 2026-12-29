@@ -166,18 +166,42 @@ div[data-baseweb="input"] > div {
     font-weight: 700 !important;
 }
 
-[data-testid="stSidebar"] div[role="radiogroup"] label {
-    background: #F3F6FA;
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 9px;
-    color: #17365D !important;
-    font-weight: 600;
+/* Navigation alignment */
+
+[data-testid="stSidebar"] div[role="radiogroup"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
 }
 
-[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
-    background: #E4ECF5;
-    border-left: 4px solid #17365D;
+[data-testid="stSidebar"] div[role="radiogroup"] > label {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 58px !important;
+    padding: 12px 14px !important;
+    margin: 0 !important;
+    border-radius: 10px !important;
+    background: #F3F6FA !important;
+    color: #17365D !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] > label p {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #17365D !important;
+    margin: 0 !important;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+    background: #E4ECF5 !important;
+    border-left: 4px solid #17365D !important;
 }
 
 /* Prediction result cards */
