@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Darshana Vijay Chaudhari
+# All rights reserved.
+# Unauthorized copying or distribution without permission is prohibited.
+
 import sqlite3
 
 # Connect to database

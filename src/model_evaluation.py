@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Darshana Vijay Chaudhari
+# All rights reserved.
+# Unauthorized copying or distribution without permission is prohibited.
 
 import pandas as pd
 import joblib

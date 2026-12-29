@@ -149,3 +149,11 @@ Final-Year B.Tech Data Science Student
 **GitHub:** [DarshanaChaudhari01](https://github.com/DarshanaChaudhari01)
 
 **Project Repository:** [Customer Churn Prediction & Retention Analytics](https://github.com/DarshanaChaudhari01/Customer_Churn_Prediction-)
+
+---
+
+## Copyright
+
+Copyright (c) 2026 Darshana Vijay Chaudhari. All rights reserved.
+
+Unauthorized copying, distribution, or use of this project without permission is prohibited.
