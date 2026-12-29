@@ -1,4 +1,3 @@
-
 # Customer Churn Prediction & Retention Analytics System
 
 An end-to-end Machine Learning project that analyzes customer behavior, predicts customer churn, and provides insights to improve customer retention.
@@ -45,7 +44,7 @@ After preprocessing, 11 records containing missing TotalCharges values were remo
 
 ### Key Findings
 
-| Metric | Result |
+| **Metric** | **Result** |
 |---|---:|
 | Total Customers | 7,032 |
 | Churned Customers | 1,869 |
@@ -57,7 +56,7 @@ After preprocessing, 11 records containing missing TotalCharges values were remo
 
 Two classification algorithms were implemented and evaluated.
 
-| Metric | Logistic Regression | Random Forest |
+| **Metric** | **Logistic Regression** | **Random Forest** |
 |---|---:|---:|
 | Accuracy | 72.57% | 76.76% |
 | Precision | 49.01% | 55.35% |
@@ -77,7 +76,7 @@ The interactive Power BI report contains three pages:
 2. **Page Two** – Customer segmentation and churn analysis.
 3. **Retention Insight** – Customer retention KPIs and behavioral insights.
 
-**Power BI Dashboard File:** [View / Download Customer_Churn_Dashboard.pbix](./powerbi/Customer_Churn_Dashboard.pbix)
+**Power BI Dashboard File:** [View / Download Customer_Churn_Dashboard.pbix](https://github.com/DarshanaChaudhari01/Customer_Churn_Prediction-/blob/main/powerbi/Customer_Churn_Dashboard.pbix)
 
 ### Dashboard Screenshots
 
@@ -105,32 +104,37 @@ The application allows users to:
 
 ## Installation & Execution
 
-**1. Clone the repository**
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/DarshanaChaudhari01/Customer_Churn_Prediction-.git
 ```
 
-**2. Open the project folder**
+### 2. Open project folder
 
 ```bash
 cd Customer_Churn_Prediction-
 ```
 
-**3. Create and activate a virtual environment**
+### 3. Create virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate virtual environment (Windows PowerShell)
 
 ```powershell
-python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-**4. Install dependencies**
+### 5. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**5. Run the application**
+### 6. Run the application
 
 ```bash
 streamlit run app/app.py
