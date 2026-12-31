@@ -1,3 +1,4 @@
+
 # Copyright (c) 2026 Darshana Vijay Chaudhari
 # All rights reserved.
 # Unauthorized copying or distribution without permission is prohibited.
@@ -15,6 +16,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
+from xgboost import XGBClassifier
+
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
@@ -35,8 +38,13 @@ X = df.drop(columns=["customerID", "Churn"])
 y = df["Churn"].map({"No": 0, "Yes": 1})
 
 # 3. Identify numerical and categorical columns
-numerical_features = X.select_dtypes(include=["int64", "float64"]).columns.tolist()
-categorical_features = X.select_dtypes(include=["object", "str"]).columns.tolist()
+numerical_features = X.select_dtypes(
+    include=["int64", "float64"]
+).columns.tolist()
+
+categorical_features = X.select_dtypes(
+    include=["object", "str"]
+).columns.tolist()
 
 # 4. Preprocessing
 numerical_transformer = Pipeline(steps=[
@@ -54,15 +62,16 @@ preprocessor = ColumnTransformer(transformers=[
     ("cat", categorical_transformer, categorical_features)
 ])
 
-# 5. Split dataset into training and testing sets
+# 5. Split dataset
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y,
+    X,
+    y,
     test_size=0.2,
     random_state=42,
     stratify=y
 )
 
-# 6. Define two machine learning models
+# 6. Define three machine learning models
 models = {
     "Logistic Regression": LogisticRegression(
         max_iter=1000,
@@ -73,6 +82,17 @@ models = {
         n_estimators=200,
         random_state=42,
         class_weight="balanced",
+        n_jobs=-1
+    ),
+
+    "XGBoost": XGBClassifier(
+        n_estimators=200,
+        max_depth=4,
+        learning_rate=0.05,
+        subsample=0.8,
+        colsample_bytree=0.8,
+        eval_metric="logloss",
+        random_state=42,
         n_jobs=-1
     )
 }
@@ -88,6 +108,8 @@ for name, model in models.items():
         ("classifier", model)
     ])
 
+    print("\nTraining:", name)
+
     pipeline.fit(X_train, y_train)
 
     predictions = pipeline.predict(X_test)
@@ -95,9 +117,15 @@ for name, model in models.items():
 
     results[name] = {
         "Accuracy": accuracy_score(y_test, predictions),
-        "Precision": precision_score(y_test, predictions, zero_division=0),
-        "Recall": recall_score(y_test, predictions, zero_division=0),
-        "F1 Score": f1_score(y_test, predictions, zero_division=0),
+        "Precision": precision_score(
+            y_test, predictions, zero_division=0
+        ),
+        "Recall": recall_score(
+            y_test, predictions, zero_division=0
+        ),
+        "F1 Score": f1_score(
+            y_test, predictions, zero_division=0
+        ),
         "ROC-AUC": roc_auc_score(y_test, probabilities)
     }
 
@@ -127,28 +155,47 @@ for name, model in models.items():
     plt.tight_layout()
 
     filename = name.lower().replace(" ", "_")
-    plt.savefig(f"reports/{filename}_confusion_matrix.png")
+
+    plt.savefig(
+        f"reports/{filename}_confusion_matrix.png"
+    )
     plt.close()
 
     # Save ROC curve
-    RocCurveDisplay.from_predictions(y_test, probabilities)
+    RocCurveDisplay.from_predictions(
+        y_test,
+        probabilities
+    )
+
     plt.title(f"{name} - ROC Curve")
     plt.tight_layout()
-    plt.savefig(f"reports/{filename}_roc_curve.png")
+
+    plt.savefig(
+        f"reports/{filename}_roc_curve.png"
+    )
     plt.close()
 
 # 8. Compare model performance
 results_df = pd.DataFrame(results).T
 
-print("\nMODEL COMPARISON")
+print("\n" + "=" * 50)
+print("MODEL COMPARISON")
+print("=" * 50)
+
 print(results_df.round(4))
+
+# Save comparison results
+results_df.to_csv("reports/model_comparison.csv")
 
 # 9. Select model with highest recall
 best_model_name = results_df["Recall"].idxmax()
 best_model = trained_models[best_model_name]
 
 # 10. Save best model
-joblib.dump(best_model, "models/best_churn_model.pkl")
+joblib.dump(
+    best_model,
+    "models/best_churn_model.pkl"
+)
 
 print("\nBest Model:", best_model_name)
 print("Best Model Saved Successfully!")
