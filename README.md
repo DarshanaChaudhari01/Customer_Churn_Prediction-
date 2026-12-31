@@ -1,3 +1,4 @@
+
 # Customer Churn Prediction & Retention Analytics System
 
 ## 🚀 Live Application
@@ -18,7 +19,8 @@ Customer Churn Prediction & Retention Analytics System helps identify customers 
 
 - Customer churn analysis and visualization.
 - Customer churn prediction using Machine Learning.
-- Comparison of Logistic Regression and Random Forest.
+- Implementation and comparison of Logistic Regression, Random Forest, and XGBoost.
+- Model evaluation using Accuracy, Precision, Recall, F1 Score, and ROC-AUC.
 - Customer retention recommendations.
 - SQL-based customer data analysis.
 - Interactive Power BI dashboard.
@@ -33,9 +35,11 @@ Customer Churn Prediction & Retention Analytics System helps identify customers 
 - Pandas, NumPy
 - Matplotlib, Seaborn
 - Scikit-learn
+- XGBoost
 - SQL and SQLite
 - Power BI
 - Streamlit
+- Joblib
 - Git and GitHub
 
 ## Dataset Information
@@ -60,19 +64,37 @@ After preprocessing, 11 records containing missing TotalCharges values were remo
 
 ## Machine Learning Performance
 
-Two classification algorithms were implemented and evaluated.
+Three classification algorithms were implemented and evaluated:
 
-| **Metric** | **Logistic Regression** | **Random Forest** |
-|---|---:|---:|
-| Accuracy | 72.57% | 76.76% |
-| Precision | 49.01% | 55.35% |
-| Recall | 79.68% | 64.97% |
-| F1 Score | 60.69% | 59.78% |
-| ROC-AUC | 83.51% | 81.46% |
+1. Logistic Regression
+2. Random Forest
+3. XGBoost
 
-**Final Model: Logistic Regression**
+### Model Comparison
 
-It was selected because it achieved a higher recall of 79.68%, helping identify more customers who actually churned.
+| **Metric** | **Logistic Regression** | **Random Forest** | **XGBoost** |
+|---|---:|---:|---:|
+| Accuracy | 72.57% | 76.76% | **78.96%** |
+| Precision | 49.01% | 55.35% | **62.42%** |
+| Recall | **79.68%** | 64.97% | 52.41% |
+| F1 Score | **60.69%** | 59.78% | 56.98% |
+| ROC-AUC | 83.51% | 81.46% | **83.69%** |
+
+### Final Selected Model: Logistic Regression
+
+Logistic Regression was selected as the final prediction model because it achieved the highest Recall of **79.68%** among the three evaluated algorithms.
+
+Higher recall helps identify a greater proportion of customers who actually churned, which is important for customer retention.
+
+Although XGBoost achieved the highest Accuracy (78.96%) and ROC-AUC (83.69%), Logistic Regression was selected based on the project's recall-focused model selection approach.
+
+### Model Evaluation Reports
+
+The following evaluation reports are available in the `reports` folder:
+
+- [Model Performance Comparison](./reports/model_comparison.csv)
+- [XGBoost Confusion Matrix](./reports/xgboost_confusion_matrix.png)
+- [XGBoost ROC Curve](./reports/xgboost_roc_curve.png)
 
 ## Power BI Dashboard
 
@@ -107,6 +129,42 @@ The application allows users to:
 - Predict churn probability.
 - Identify high-risk and low-risk customers.
 - View recommended retention actions.
+
+## Project Structure
+
+```text
+Customer_Churn_Prediction/
+│
+├── app/
+│   └── app.py
+│
+├── data/
+│
+├── models/
+│   └── best_churn_model.pkl
+│
+├── powerbi/
+│   └── Dashboard Images/
+│
+├── reports/
+│   ├── model_comparison.csv
+│   ├── xgboost_confusion_matrix.png
+│   └── xgboost_roc_curve.png
+│
+├── sql/
+│
+├── src/
+│   ├── create_database.py
+│   ├── data_cleaning.py
+│   ├── data_loading.py
+│   ├── eda_analysis.py
+│   ├── model_evaluation.py
+│   ├── model_training.py
+│   └── run_sql_analysis.py
+│
+├── requirements.txt
+└── README.md
+```
 
 ## Installation & Execution
 
